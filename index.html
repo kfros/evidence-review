@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review public testimony about AI video clipping, see where posts overlap, and decide what the evidence supports.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Evidence Review · AI clip selection</title>
+  <style>
+    :root {color-scheme:light;--ink:#1d302d;--teal:#164f46;--line:#cbd9d1;--muted:#4e655d;--paper:#fbfcf9;--soft:#ecf3ec;--amber:#f6dfa3}
+    * {box-sizing:border-box} body {margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif}
+    .wrap {max-width:76rem;margin:auto;padding:0 clamp(1.05rem,4vw,4rem)}
+    header {background:#143e37;color:white} .top {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+    .wordmark {font:600 1.55rem/1.1 Georgia,serif;letter-spacing:-.04em}
+    .download {font-size:.92rem;color:#eff8f2;text-underline-offset:.25rem}
+    .intro {padding:clamp(2rem,4.5vw,4rem) 0 1.3rem} h1,h2,h3,p {margin-top:0}
+    h1 {font:500 clamp(2.4rem,5vw,4.5rem)/1.01 "Instrument Serif",Georgia,serif;letter-spacing:-.048em;max-width:18ch;margin-bottom:1.1rem}
+    .lead {max-width:65ch;color:var(--muted);font-size:1.05rem;margin-bottom:0}
+    .facts {display:flex;gap:.45rem 1.4rem;flex-wrap:wrap;border-block:1px solid var(--line);padding:.8rem 0;color:var(--muted);font-size:.91rem}
+    .facts b {font-weight:700;color:var(--ink);margin-right:.2rem}
+    .desk {display:grid;grid-template-columns:minmax(14rem, .68fr) minmax(0,1.8fr);gap:clamp(1.1rem,3vw,3rem);margin:2rem 0}
+    h2 {font:500 1.85rem/1.1 Georgia,serif;letter-spacing:-.035em;margin-bottom:1rem} h3 {font-size:1.05rem;margin-bottom:.6rem}
+    button,select {font:inherit;color:var(--ink)} button,.act {cursor:pointer;border:1px solid #aebfb4;background:white;border-radius:.32rem;padding:.5rem .85rem;font-weight:600}
+    button:hover,.act:hover {background:#e8f1e9} button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #b67526;outline-offset:3px}
+    .source-list {display:grid;gap:.55rem} .source {text-align:left;width:100%;padding:.85rem 1rem;background:#fff}.source[aria-pressed=true]{border:1px solid var(--teal);background:var(--soft);box-shadow:inset 3px 0 var(--teal)}
+    .source small {display:block;color:var(--muted);font-weight:400;margin-top:.2rem;font-size:.86rem}
+    .result {margin:1.3rem 0;padding:1rem;border-top:2px solid #9cad9d}.result strong {display:block;margin-bottom:.3rem}.result p {color:var(--muted);font-size:.95rem;margin-bottom:0}
+    .panel {min-width:0} .panel-head {display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;justify-content:space-between}.panel-head h2 {margin-bottom:.55rem}
+    .links {display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:0 0 .85rem}.links a {color:var(--teal);font-size:.92rem;text-underline-offset:.22rem;overflow-wrap:anywhere}
+    details {border:1px solid var(--line);padding:.7rem 1rem;background:#fff;border-radius:.3rem;margin-bottom:1rem}
+    summary {cursor:pointer;color:var(--teal);font-weight:600} details p {margin:.75rem 0 0;white-space:pre-wrap}
+    .observation {padding:1.15rem;background:#fff;border:1px solid var(--line);border-radius:.35rem;margin-top:.75rem}
+    .head {display:flex;align-items:center;justify-content:space-between;gap:.6rem}.head h3 {margin:0}.status {color:var(--muted);font-size:.88rem}
+    blockquote {margin:.8rem 0;padding:.6rem 1rem;border-left:3px solid #74a08b;background:#f3f6ef;white-space:pre-wrap;overflow-wrap:anywhere}
+    .choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem} label {font-size:.9rem;font-weight:600;display:grid;gap:.25rem}
+    select {width:100%;padding:.5rem .4rem;border:1px solid #aebfb4;background:white;border-radius:.28rem}
+    .actions {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem} .primary {background:var(--teal);color:white;border-color:var(--teal)}.primary:hover {background:#0e3c33}
+    .scope {font-size:.91rem;color:var(--muted);margin:.65rem 0 0}
+    footer {border-top:1px solid var(--line);padding:1rem 0 2rem;display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}footer p {color:var(--muted);margin:0 auto 0 0;font-size:.91rem}
+    .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} [hidden]{display:none!important}
+    @media(max-width:720px){.desk{grid-template-columns:1fr;margin:1.4rem 0}.source-list{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}.result{margin:1rem 0 0}.panel-head{margin-top:.3rem}}
+    @media(max-width:500px){.choices{grid-template-columns:1fr}.wordmark{font-size:1.3rem}.intro{padding-top:1.8rem}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap top"><span class="wordmark">Evidence Review</span><a id="download" class="download" href="./evidence-review-demo.zip" download>Download offline demo</a></div></header>
+  <main class="wrap">
+    <div class="intro"><h1>Would creators pay for better clip selection?</h1>
+      <p class="lead">One creator published two of thirty suggested clips. Review the original accounts and decide which observations support paying extra for a separate selection service.</p></div>
+    <div class="facts" id="facts" aria-live="polite"></div>
+    <div class="desk">
+      <aside><h2>Sources</h2><nav id="sources" class="source-list" aria-label="Source groups"></nav>
+        <div class="result"><strong>Researcher’s prior finding</strong><p>Creators describe existing spending and time savings. These accounts leave the price of a separate selection service open.</p></div>
+      </aside>
+      <section id="panel" class="panel" aria-label="Selected source"></section>
+    </div>
+    <footer><div><p>Initial observations were generated by the .NET rule engine.</p><p id="storage">Your review is saved in this browser.</p></div><button id="export" type="button">Export review</button><button id="reset" type="button">Reset decisions</button></footer>
+    <div id="announce" class="sr" role="status" aria-live="polite"></div>
+  </main>
+  <script type="application/json" id="case-data">{"hypothesis":"Video creators would pay extra for a service that selects which clips to publish.","groups":[{"id":"G01","title":"One creator, three posts","text":"I pay $58/month for Opus Clip, get 30 clips, and post only 2. Anyone else spending more time reviewing AI clips than it would take to just edit manually?","contextOnly":false,"links":[{"url":"https://www.reddit.com/r/podcasting/comments/1ud8hlw/anyone_else_spending_more_time_reviewing_ai_clips/","label":"r/podcasting"},{"url":"https://www.reddit.com/r/NewTubers/comments/1ud8gfx/anyone_else_spending_more_time_reviewing_ai_clips/","label":"r/NewTubers"},{"url":"https://www.reddit.com/r/aitubers/comments/1ud8gek/anyone_else_spending_more_time_reviewing_ai_clips/","label":"r/aitubers"}],"cards":[{"id":"G01-1","quote":"I pay $58/month for Opus Clip, get 30 clips, and post only 2.","action":"spend","relation":"unclear","offset":0},{"id":"G01-2","quote":"I pay $58/month for Opus Clip, get 30 clips, and post only 2.","action":"friction","relation":"unclear","offset":0},{"id":"G01-3","quote":"Anyone else spending more time reviewing AI clips than it would take to just edit manually?","action":"friction","relation":"unclear","offset":62}]},{"id":"G02","title":"A different creator\u2019s experience","text":"Still felt like I was saving more time than from scratch, though, in part because it would also provide captioning, and usually I could spot a few that seemed decent.","contextOnly":false,"links":[{"url":"https://www.reddit.com/r/podcasting/comments/1ud8hlw/comment/otb0w0k/","label":"r/podcasting \u00B7 comment"}],"cards":[{"id":"G02-1","quote":"Still felt like I was saving more time than from scratch, though, in part because it would also provide captioning, and usually I could spot a few that seemed decent.","action":"benefit","relation":"unclear","offset":0}]},{"id":"G03","title":"A paid plan upgrade","text":"I went with the second tier, or the $30-per-month tier, because I realized that what I was missing was the bulk download","contextOnly":true,"links":[{"url":"https://macpreneur.com/episode178","label":"macpreneur.com/episode178"}],"cards":[{"id":"G03-1","quote":"I went with the second tier, or the $30-per-month tier, because I realized that what I was missing was the bulk download","action":"spend","relation":"context","offset":0}]}]}</script>
+  <script>
+    "use strict";
+    const study = JSON.parse(document.getElementById("case-data").textContent);
+    const actions = {spend:"Existing spend",switch:"Switched products",intent:"Willingness to pay",workaround:"Workaround",friction:"Friction",benefit:"Incumbent benefit",other:"Other"};
+    const relations = {unclear:"Undetermined",supports:"Supports the hypothesis",challenges:"Challenges the hypothesis",context:"Context"};
+    const labels = {pending:"To review",accepted:"Accepted",edited:"Accepted with changes",rejected:"Rejected"};
+    const storageKey = "evidence-review:clip-selection:v1";
+    const element = (tag, text, cls) => {const node=document.createElement(tag); if(text!==undefined) node.textContent=text; if(cls) node.className=cls; return node;};
+    const byId = id => document.getElementById(id);
+    const allCards = study.groups.flatMap(group => group.cards);
+    let decisions = {}, selected = study.groups[0].id;
+    const memoryOnly = () => {byId("storage").textContent="Your decisions are available for this visit. Export to keep a copy.";};
+    try {const saved=JSON.parse(localStorage.getItem(storageKey) || "{}"); if(saved && typeof saved==="object") decisions=saved;} catch {memoryOnly();}
+    function value(card, group) {
+      const proposed=decisions[card.id];
+      if (!proposed || !Object.hasOwn(actions,proposed.action) || !Object.hasOwn(relations,proposed.relation) ||
+          !Object.hasOwn(labels,proposed.status) || (group.contextOnly && proposed.relation!=="context"))
+        return {action:card.action,relation:card.relation,status:"pending"};
+      return proposed;
+    }
+    function persist() {try {localStorage.setItem(storageKey,JSON.stringify(decisions));} catch {memoryOnly();}}
+    function control(text,click,cls) {const b=element("button",text,cls);b.type="button";b.addEventListener("click",click);return b;}
+    function chooser(caption, entries, chosen) {
+      const label=element("label",caption), select=element("select");
+      for(const [key,text] of Object.entries(entries)){const o=element("option",text);o.value=key;select.append(o);}
+      select.value=chosen;label.append(select);return {label,select};
+    }
+    function render() {
+      const active=study.groups.find(g=>g.id===selected), facts=byId("facts"), nav=byId("sources"), panel=byId("panel");
+      const reviewed=study.groups.reduce((n,g)=>n+g.cards.filter(c=>value(c,g).status!=="pending").length,0);
+      facts.replaceChildren();
+      for(const [number,label] of [[study.groups.reduce((n,g)=>n+g.links.length,0),"source links"],[study.groups.length,"source groups"],[reviewed+" / "+allCards.length,"observations reviewed"]]){
+        const item=element("span");item.append(element("b",number),document.createTextNode(label));facts.append(item);
+      }
+      nav.replaceChildren();
+      for(const g of study.groups){
+        const button=control(g.title,()=>{selected=g.id;render();byId("source-heading").focus();},"source");
+        button.setAttribute("aria-pressed",String(g.id===selected));
+        button.append(element("small",g.links.length+" "+(g.links.length===1?"source link":"source links")+" · "+g.cards.length+" "+(g.cards.length===1?"observation":"observations")));
+        nav.append(button);
+      }
+      panel.replaceChildren();
+      const heading=element("h2",active.title);heading.id="source-heading";heading.tabIndex=-1;panel.append(heading);
+      const links=element("div",undefined,"links");
+      for(const s of active.links){const a=element("a",s.label);a.href=s.url;a.target="_blank";a.rel="noopener noreferrer";links.append(a);}
+      const source=element("details");source.append(element("summary","Read the source excerpt"),element("p",active.text));
+      panel.append(links,source);
+      for(const [index,card] of active.cards.entries()){
+        const saved=value(card,active),article=element("article",undefined,"observation"),head=element("div",undefined,"head");
+        article.id=card.id;article.tabIndex=-1;
+        head.append(element("h3","Observation "+(index+1)),element("span",labels[saved.status],"status"));
+        const quote=element("blockquote",card.quote), choices=element("div",undefined,"choices");
+        const action=chooser("What happened?",actions,saved.action);
+        const relation=chooser("Bearing on the hypothesis",active.contextOnly?{context:"Context"}:relations,saved.relation);
+        choices.append(action.label,relation.label);article.append(head,quote,choices);
+        if(active.contextOnly) article.append(element("p","The interview’s origin is unverified. It contributes context.","scope"));
+        const buttons=element("div",undefined,"actions");
+        function save(status) {
+          const a=action.select.value,r=relation.select.value;
+          decisions[card.id]={action:a,relation:r,status:status==="accepted" && (a!==card.action || r!==card.relation)?"edited":status};
+          persist();render();byId(card.id).focus();byId("announce").textContent="Observation saved.";
+        }
+        buttons.append(control("Accept",()=>save("accepted"),"primary"),control("Reject",()=>save("rejected")));
+        if(saved.status!=="pending")buttons.append(control("Reopen",()=>save("pending")));
+        article.append(buttons);panel.append(article);
+      }
+    }
+    byId("reset").onclick=()=>{if(confirm("Clear your decisions for this demo?")){decisions={};persist();render();byId("announce").textContent="Decisions cleared.";}};
+    byId("export").onclick=()=>{
+      const rows=study.groups.flatMap(g=>g.cards.map(c=>({quote:c.quote,offsetUtf16:c.offset,proposed:{action:c.action,relation:c.relation},review:value(c,g),sourceLinks:g.links.map(l=>l.url)})));
+      const blob=new Blob([JSON.stringify({hypothesis:study.hypothesis,observations:rows},null,2)],{type:"application/json"});
+      const url=URL.createObjectURL(blob),a=element("a");a.href=url;a.download="clip-selection-review.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    if(location.protocol==="file:")byId("download").hidden=true;
+    render();
+  </script>
+</body></html>
