@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/EvidenceReview.csproj" />
+  <Project Path="tests/EvidenceReview.Tests.csproj" />
+</Solution>
