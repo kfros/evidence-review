@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Review · Local review</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/review.css">
+  <script defer src="/review.js"></script>
+</head>
+<body>
+  <header><div class="wrap top"><span class="wordmark">Evidence Review</span><a id="download" class="download" hidden>Export review JSON</a></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Would creators pay for better clip selection?</h1>
+      <p class="lead" id="hypothesis"></p>
+    </section>
+    <div class="facts"><span id="counts" aria-live="polite"></span></div>
+    <p id="message" role="status">Opening the local review…</p>
+    <div id="desk" class="desk" hidden>
+      <aside><h2>Sources</h2><nav id="sources" class="source-list" aria-label="Source groups"></nav></aside>
+      <section id="panel" class="panel" aria-label="Selected source"></section>
+    </div>
+    <footer><p>Decisions are saved on this computer.</p><button id="mode" hidden></button></footer>
+  </main>
+</body>
+</html>

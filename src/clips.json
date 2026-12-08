@@ -1,0 +1,45 @@
+{
+  "hypothesis": "Video creators would pay extra for a service that selects which clips to publish.",
+  "sources": [
+    {
+      "id": "S01",
+      "title": "One creator, three posts",
+      "actor": "creator-a",
+      "url": "https://www.reddit.com/r/podcasting/comments/1ud8hlw/anyone_else_spending_more_time_reviewing_ai_clips/",
+      "origin": "ORGANIC_DISCUSSION",
+      "text": "I pay $58/month for Opus Clip, get 30 clips, and post only 2. Anyone else spending more time reviewing AI clips than it would take to just edit manually?"
+    },
+    {
+      "id": "S02",
+      "title": "One creator, three posts",
+      "actor": "creator-a",
+      "url": "https://www.reddit.com/r/NewTubers/comments/1ud8gfx/anyone_else_spending_more_time_reviewing_ai_clips/",
+      "origin": "ORGANIC_DISCUSSION",
+      "text": "I pay $58/month for Opus Clip, get 30 clips, and post only 2. Anyone else spending more time reviewing AI clips than it would take to just edit manually?"
+    },
+    {
+      "id": "S03",
+      "title": "One creator, three posts",
+      "actor": "creator-a",
+      "url": "https://www.reddit.com/r/aitubers/comments/1ud8gek/anyone_else_spending_more_time_reviewing_ai_clips/",
+      "origin": "ORGANIC_DISCUSSION",
+      "text": "I pay $58/month for Opus Clip, get 30 clips, and post only 2. Anyone else spending more time reviewing AI clips than it would take to just edit manually?"
+    },
+    {
+      "id": "S04",
+      "title": "A different creator’s experience",
+      "actor": "creator-b",
+      "url": "https://www.reddit.com/r/podcasting/comments/1ud8hlw/comment/otb0w0k/",
+      "origin": "ORGANIC_DISCUSSION",
+      "text": "Still felt like I was saving more time than from scratch, though, in part because it would also provide captioning, and usually I could spot a few that seemed decent."
+    },
+    {
+      "id": "S05",
+      "title": "A paid plan upgrade",
+      "actor": "podcast-host-a",
+      "url": "https://macpreneur.com/episode178",
+      "origin": "UNKNOWN",
+      "text": "I went with the second tier, or the $30-per-month tier, because I realized that what I was missing was the bulk download"
+    }
+  ]
+}
